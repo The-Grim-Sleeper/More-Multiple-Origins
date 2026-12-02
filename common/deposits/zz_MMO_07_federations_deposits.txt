@@ -196,7 +196,7 @@ d_buried_lithoids_overlord = {
 		}
 		cost = {
 			trigger = {
-				has_calamitous_birth_origin = yes
+				owner = { has_calamitous_birth_origin = yes }
 			}
 			minerals = 1000
 		}
