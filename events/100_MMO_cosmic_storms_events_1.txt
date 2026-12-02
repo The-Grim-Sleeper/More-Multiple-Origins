@@ -41,7 +41,7 @@ carrier_event = {
 	}
 
 	immediate = {
-		has_planet_flag = hold_the_line_habitat
+		set_planet_flag = hold_the_line_habitat
 		create_archaeological_site = site_hold_the_line
 		create_ambient_object = {
 			type = unidentified_habitat
