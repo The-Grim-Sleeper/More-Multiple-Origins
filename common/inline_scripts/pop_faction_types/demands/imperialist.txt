@@ -1,0 +1,44 @@
+###########################
+# Imperialist Demands
+###########################
+
+
+# Unplugged: Cyberize
+demand = {
+    title = IMPERIALIST_UNPLUGGED_CYBERIZE
+    unfulfilled_title = IMPERIALIST_UNPLUGGED_NOT_CYBERIZE
+    desc = IMPERIALIST_UNPLUGGED_CYBERIZE_DESC
+
+    unfulfilled_effect = -10
+    fulfilled_effect = 5
+
+    potential = {
+        owner? = {
+            has_unplugged_origin = yes
+            any_situation = {
+                is_situation_type = situation_unplugged_identity
+            }
+        }
+    }
+
+    trigger = {
+        owner = {
+            any_situation = {
+                is_situation_type = situation_unplugged_identity
+                OR = {
+                    AND = { # safely in the Cyberize stage
+                        current_stage = unplugged_identity_stage_3
+                        situation_monthly_progress > 0
+                    }
+                    AND = { # trending towards Cyberization and our Approach is aligned
+                        situation_monthly_progress > 0.05
+                        OR = {
+                            current_situation_approach = situation_unplugged_identity_discourage_change
+                            current_situation_approach = situation_unplugged_identity_embrace_opinion
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
